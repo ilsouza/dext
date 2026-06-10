@@ -17,8 +17,6 @@ param(
     [ValidateSet("Debug", "Release")]
     [string]$Config = "Debug",
     
-    [string]$DelphiVersion = "",
-    
     [switch]$Clean
 )
 
@@ -27,7 +25,7 @@ if (-not $PSScriptRoot) { $PSScriptRoot = Get-Location }
 
 # 1. Setup Environment from set_env.ps1
 $env:DEXT_PROJECT_TYPE = "Framework"
-. "$PSScriptRoot\set_env.ps1" -Platform $Platform -Config $Config -DelphiVersion $DelphiVersion
+. "$PSScriptRoot\set_env.ps1" -Platform $Platform -Config $Config
 
 Write-Host "==========================================" -ForegroundColor Cyan
 Write-Host "Building Dext Framework ($Platform $Config)" -ForegroundColor Cyan
@@ -52,9 +50,9 @@ $MSBuildArgs = @(
     "/t:Build",
     "/p:Configuration=$env:BUILD_CONFIG",
     "/p:Platform=$env:PLATFORM",
-    "/p:DCC_DcuOutput=`"$env:OUTPUT_PATH`"",
-    "/p:DCC_BplOutput=`"$env:COMMON_BPL_OUTPUT`"",
-    "/p:DCC_DcpOutput=`"$env:COMMON_DCP_OUTPUT`"",
+    "/p:DCC_DcuOutput=$env:OUTPUT_PATH",
+    "/p:DCC_BplOutput=$env:COMMON_BPL_OUTPUT",
+    "/p:DCC_DcpOutput=$env:COMMON_DCP_OUTPUT",
     "/v:minimal",
     "/nologo"
 )
